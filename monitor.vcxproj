@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{4531D2D1-B424-4898-8663-2222B9BAFF9B}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>monitor</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <NodeExe>C:\Program Files\nodejs\node.exe</NodeExe>
+    <NodeGyp>"$(NodeExe)" "$(ProjectDir)node_modules\node-gyp\bin\node-gyp.js"</NodeGyp>
+    <NMakeBuildCommandLine>$(NodeGyp) configure build --msvs-version=2022 --arch=x64 --release</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(NodeGyp) rebuild --msvs-version=2022 --arch=x64 --release</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(NodeGyp) clean</NMakeCleanCommandLine>
+    <OutDir>$(ProjectDir)build\Release\</OutDir>
+    <IntDir>$(ProjectDir).vs\obj\$(Configuration)\</IntDir>
+    <NMakeOutput>$(OutDir)monitor.node</NMakeOutput>
+    <NMakeIncludeSearchPath>$(ProjectDir)node_modules\node-addon-api;$(LOCALAPPDATA)\node-gyp\Cache\24.15.0\include\node;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakePreprocessorDefinitions>NAPI_CPP_EXCEPTIONS;BUILDING_NODE_EXTENSION;NOMINMAX;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <LocalDebuggerCommand>$(NodeExe)</LocalDebuggerCommand>
+    <LocalDebuggerCommandArguments>index.js</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerDebuggerType>NativeOnly</LocalDebuggerDebuggerType>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="GetCPUName.cpp" />
+    <ClCompile Include="GetCPUUsage.cpp" />
+    <ClCompile Include="main.cpp" />
+    <None Include="index.js" />
+    <None Include="binding.gyp" />
+    <None Include="package.json" />
+    <None Include="package-lock.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="cpu.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

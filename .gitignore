@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output and native binaries
+build/
+*.node
+*.exe
+*.obj
+*.lib
+*.exp
+*.ilk
+*.pdb
+
+# Visual Studio generated state
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# Local node-gyp headers/cache
+.headers/
+
+# Logs and temporary files
+npm-debug.log*
+*.tmp
+*.log
